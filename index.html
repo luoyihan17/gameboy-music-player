@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Gameboy Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=character-select" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Gameboy music player">
+      <section class="gameboy" aria-label="Music player console">
+        <div class="case-gloss"></div>
+
+        <header class="top-strip">
+          <div class="power-light" id="powerLight" aria-hidden="true"></div>
+          <div class="speaker-dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </header>
+
+        <section class="screen-section">
+          <div class="screen-label">GAME CONSOLE</div>
+          <div class="screen-bezel">
+            <div class="screen-inner">
+              <div class="screen" id="screen">
+                <section class="player-view" id="playerView">
+                  <div class="current-track">
+                    <div class="cover-wrap">
+                      <img class="cover-large" id="coverLarge" alt="" />
+                    </div>
+                    <div class="track-copy">
+                      <h1 id="songTitle"></h1>
+                      <p id="songArtist"></p>
+                      <p id="songAlbum"></p>
+                      <div class="progress-meta">
+                        <span id="elapsed">0:00</span>
+                        <span id="duration">0:00</span>
+                      </div>
+                      <div class="progress">
+                        <div class="progress-fill" id="progressFill"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="playlist" id="playlist" aria-label="Playlist"></div>
+
+                  <div class="volume-pop" id="volumePop" aria-live="polite">
+                    <span class="volume-icon" aria-hidden="true"></span>
+                    <div class="volume-track"><div id="volumeFill"></div></div>
+                    <span id="volumeText">70%</span>
+                  </div>
+                </section>
+
+                <section class="game-view" id="gameView" hidden>
+                  <canvas id="gameCanvas" width="480" height="480" aria-label="Jump game"></canvas>
+                  <button class="switch-character-button" id="switchCharacterBtn" type="button" aria-label="切换角色">换角色</button>
+                  <div class="character-select" id="characterSelect" hidden>
+                    <div class="character-panel">
+                      <p class="character-kicker">选择角色</p>
+                      <h2>选择你的主角</h2>
+                      <div class="character-options">
+                        <button class="character-card" type="button" data-character="rabbit" aria-label="选择兔子">
+                          <canvas class="rabbit-gif" id="rabbitPreview" width="96" height="108" aria-hidden="true"></canvas>
+                          <b>兔子</b>
+                        </button>
+                        <button class="character-card" type="button" data-character="pepe" aria-label="选择 Pepe">
+                          <span class="pepe-gif" aria-hidden="true"></span>
+                          <b>PEPE</b>
+                          <small>来自 PETDEX</small>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="battery-row">
+            <span>BATTERY</span>
+            <i></i>
+          </div>
+        </section>
+
+        <div class="brand">Music Player</div>
+
+        <section class="controls" aria-label="Console controls">
+          <div class="dpad" aria-label="Directional controls">
+            <div class="dpad-shape" aria-hidden="true">
+              <span class="vertical"></span>
+              <span class="horizontal"></span>
+            </div>
+            <button class="dpad-button up" id="upBtn" aria-label="Volume up"></button>
+            <button class="dpad-button down" id="downBtn" aria-label="Volume down"></button>
+            <button class="dpad-button left" id="leftBtn" aria-label="Previous"></button>
+            <button class="dpad-button right" id="rightBtn" aria-label="Next"></button>
+            <button class="play-button" id="playBtn" aria-label="Play"></button>
+          </div>
+
+          <div class="action-pad">
+            <button class="action-button" id="likeBtn" aria-label="Like">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4Z" />
+              </svg>
+            </button>
+            <button class="action-button" id="jumpBtn" aria-label="Jump">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="7" y="1" width="2" height="2" />
+                <rect x="5" y="3" width="2" height="2" />
+                <rect x="9" y="3" width="2" height="2" />
+                <rect x="3" y="5" width="2" height="2" />
+                <rect x="11" y="5" width="2" height="2" />
+                <rect x="7" y="5" width="2" height="8" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="mode-row">
+          <button id="musicBtn"><span></span><b>Music</b></button>
+          <button id="gameBtn"><span></span><b>GAME</b></button>
+        </section>
+
+        <footer class="console-footer">
+          <div class="grill" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p>QQ MUSIC</p>
+        </footer>
+      </section>
+    </main>
+
+    <audio id="audio" preload="metadata" playsinline></audio>
+    <script src="./app.js?v=character-select" defer></script>
+  </body>
+</html>
